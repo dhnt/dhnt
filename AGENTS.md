@@ -8,6 +8,8 @@ dhnt-lang is one language: dhnt-lang defines its words, and its syntax and gramm
 conventional spellings (ls) are accepted and expand to canonical forms (liso) by rule;
 see [dhnt.md#canonical-words-and-rule-derived-alternative-spellings](dhnt.md#canonical-words-and-rule-derived-alternative-spellings).
 
+`sentences.md` is the official list of dhnt sentences (the commands agents say in each situation) and of the words with a precise meaning in dhnt and bashy. It changes by addition only; a sentence keeps its number and meaning. `README.md` is a runnable `bashy dag` file and a skill: keep its frontmatter and its target headings.
+
 The module is `github.com/dhnt/dhnt`, pure Go, deps: `gopkg.in/yaml.v3`, `github.com/creack/pty`. No CGO, no build tags, Go 1.22+.
 
 ## Files to Ignore
