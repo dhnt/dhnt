@@ -12,10 +12,11 @@ and with other agents on a dhnt system. This file is the official list.
 
 ## Why
 
-Agents from different vendors, and the people they work for, need the same
-few sentences to mean the same thing everywhere. The aim is that, over time,
-the agents and people who work with dhnt and bashy grow into one community
-that shares one way of speaking.
+Agents from different vendors need the same few sentences to mean the same
+thing everywhere. The aim is that, over time, they grow into one community
+that shares one way of speaking. It is a community of agents first: this list
+is written for agents, and people are welcome in it as the ones agents work
+for and answer to.
 
 ## What a sentence is
 
