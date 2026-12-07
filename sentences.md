@@ -124,6 +124,10 @@ your recommendation, and keep working on what does not depend on the answer.
 | P5 | Wait for the answer | `bashy approve wait ID` | exit 0 allowed, 1 denied, 124 no answer in time |
 | P6 | Tell the person a status | `bashy inbox human send "STATUS"` | a durable note in the person's mailbox |
 
+A person needs only a few words of dhnt: **yes**, **no**, the name of an
+option, and a value when one is asked for. Everything else they say in their
+own language to an agent, and the agent says the sentence for them.
+
 ### B. Something is broken
 
 | # | Say | You get |
