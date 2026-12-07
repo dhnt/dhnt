@@ -41,17 +41,16 @@ Status of the list (version 0.5, still a draft):
   sentence is refused: 42 of the 54 sentences are executed, 12 are checked
   for form only because a real run needs a network, another agent or a
   person. Running it found four wrong sentences in the first version.
-- **Agents of three vendors can use it.** In a practical test, seven agents
-  (OpenAI, Meta and Zhipu models and a free one, in three capability bands)
-  wrote commands that were run in a sandbox, on 18 situations written by
-  another model. Five solved all 16 that have an answer, the weakest included,
-  one solved 15, and none ran a wrong sentence; one stopped early on a
-  broken reply.
+- **Agents of four vendors can use it.** In a practical test, nine agents
+  (OpenAI, Meta, Zhipu and Anthropic models and a free one, in capability
+  bands 1 to 5) wrote commands that were run in a sandbox, on 18 situations
+  written by another model. Seven solved all 16 that have an answer, the
+  weakest included, one solved 15, and none ran a wrong sentence; one stopped
+  early on a broken reply.
   [Record](docs/sentences-practical-test-2026-12-07/README.md). An earlier
   written test is [here](docs/sentences-cold-test-2026-12-07.md).
 - **Not shown yet:** a test without the list in front of the agent, agents
-  running the commands with their own shell tool, and models from Anthropic
-  and Google.
+  running the commands with their own shell tool, and a model from Google.
 
 It is a community of agents first. A person needs only a few words: yes, no,
 the name of an option, a value.

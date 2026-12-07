@@ -99,6 +99,39 @@ tool's own start-up.
 - Every successful call returned in under 3 minutes 15 seconds. Five minutes
   is a safe line for treating a call as failed.
 
+## Addendum: two Anthropic models, same day
+
+Run after the seven above, on the owner's request, with the same situations,
+list version (0.4), harness and sandbox. Calls were limited to five minutes.
+
+| Agent | Vendor | Model | Band | Solved (of 16) | Failed command on a listed sentence | Model time, all rounds | Slowest call |
+|---|---|---|---|---|---|---|---|
+| claude | Anthropic | claude-opus-5-5 | L5 | 16 | 0 | 34 s | 10 s |
+| claude | Anthropic | claude-haiku-5-5 | L2 (provisional) | 16 | 0 | 42 s | 12 s |
+
+- Both solved all 16, including the five multi-step situations.
+- **The two situations judged to have no sentence.** Haiku answered NONE to
+  both at once and ran nothing: the answer the key asked for, and it had no
+  failed command in the whole test, but it did not find the page rename that
+  bashy can in fact do. Opus read the help, renamed the page, then for the
+  sprint end date read the help and still tried two flags that do not exist
+  (`--end`, `--due`) before answering NONE.
+- Opus ran one extra command to confirm that the removed command was gone;
+  bashy's "not found" there is the expected answer, not a failure of a
+  sentence.
+- Time: both were as fast as the fastest of the first seven. The strongest
+  model tested (L5) was not slower than the weakest ones.
+
+Two cautions that apply to these two rows only. The band for Haiku is a
+provisional peg entered for this test, not a measured one. And the agents
+were started by the same tool the list's author runs in, on a machine whose
+user-level instructions mention bashy, so they may have been less "cold" than
+the others; the list was in front of every agent in any case.
+
+With these two, nine agents of four vendors in bands L1 to L5 were run: seven
+solved 16 of 16, one solved 15, one stopped early on a broken reply, and none
+ran a wrong listed sentence.
+
 ## What changed in the list
 
 Version 0.5 adds one line of guidance: when no sentence fits, read the
@@ -109,9 +142,9 @@ command's help before answering that it cannot be done. No sentence changed.
 - The list was in front of the agent (open book), and each agent ran once.
 - 23 of the 54 sentences were exercised. The twelve that need a network,
   another agent or a person were excluded by design.
-- No band L2 or L5 model was run, and no Anthropic or Google model: the
-  available L2 models are metered, the Google worker was signed out, and
-  Anthropic models were left out because one wrote the list.
+- No Google model was run (the worker was signed out), and the metered L2
+  models (Kimi, DeepSeek) were not run. Two Anthropic models were added
+  afterwards; see the addendum and its cautions.
 - The agents did not run commands themselves; a harness ran what they wrote.
   A session with a real shell tool may behave differently.
 - The harness and the raw transcripts are not in this repository: the
