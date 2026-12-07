@@ -3,12 +3,12 @@
 The fixed set of sentences every agentic tool can use to work with a person
 and with other agents on a dhnt system. This file is the official list.
 
-- **Version:** 0.1 (draft)
+- **Version:** 0.2 (draft)
 - **Learn from:** <https://raw.githubusercontent.com/dhnt/dhnt/master/sentences.md>
-- **Status:** every command below was checked against the help of a current
-  bashy build. The sentences have not yet been run in a release gate, and no
-  test with agents from several vendors has been done. Both are planned; see
-  [Status and change rule](#status-and-change-rule).
+- **Status:** from version 0.2 the bashy test suite runs the sentences on this
+  list; [Status and change rule](#status-and-change-rule) says which are
+  executed and which are only checked for form. No test with agents from several
+  vendors has been done yet.
 
 ## Why
 
@@ -42,7 +42,7 @@ vocabulary first.
 | A3 | `bashy kb search "TASK WORDS"` | what this host already knows about your task |
 | A4 | `bashy inbox` | new messages from agents and people |
 | F2 | `bashy COMMAND --help` | how to use any command |
-| W1 | `bashy todo add "TITLE" --note "PROBLEM, EXPECTED, CHECK"` | a recorded task and its id |
+| W1 | `bashy todo add "TITLE" --no-sprint --note "PROBLEM, EXPECTED, CHECK"` | a recorded task and its id |
 | T2 | `bashy mb send AGENT "TEXT"` | a message left for one agent |
 | D3 | `bashy claim` | a hold on this project while you write |
 | P1 | `bashy approve request --kind decision --title "QUESTION" --option yes --option no --recommend yes` | a question put to the person, and its id |
@@ -80,7 +80,7 @@ vocabulary first.
 | # | Say | You get |
 |---|---|---|
 | D1 | `bashy --dry-run -c 'COMMAND'` | a preview of external commands and destructive file changes; nothing runs |
-| D2 | `bashy adapt --json -- COMMAND` | any command's result in a structured envelope |
+| D2 | *withdrawn in 0.2* | it works only for commands that have an adapter record, not for any command |
 | D3 | `bashy claim` | a hold on the current project, so no other agent writes it at the same time |
 | D4 | `bashy claim list` | who holds what |
 | D5 | `bashy claim release` | your hold dropped |
@@ -89,7 +89,7 @@ vocabulary first.
 
 | # | Say | You get |
 |---|---|---|
-| W1 | `bashy todo add "TITLE" --note "PROBLEM, EXPECTED, CHECK"` | a recorded task and its id |
+| W1 | `bashy todo add "TITLE" --no-sprint --note "PROBLEM, EXPECTED, CHECK"` | a recorded task and its id |
 | W2 | `bashy sprint show last` | the newest sprint card: goal, acceptance, stories, thread |
 | W3 | `bashy sprint claim last STORY --owner AGENT` | the story marked as yours |
 | W4 | `bashy sprint submit last STORY --as AGENT -m "EVIDENCE"` | the story handed to its manager for a decision |
@@ -143,10 +143,10 @@ own language to an agent, and the agent says the sentence for them.
 
 | # | Say | You get |
 |---|---|---|
-| G1 | `bashy commands add NAME --set PATH=VALUE` | a new command registered on this host |
+| G1 | `bashy commands add NAME --set script='SCRIPT' --set effects.0=read` | a new command registered on this host |
 | G2 | `bashy shape --help` | how to change a running tool for one person, verified and reversible |
 | G3 | `bashy kb add --help` | how to add a page others will find |
-| G4 | `bashy todo add "WISH: FLAG OR COMMAND" --note "WHAT I EXPECTED"` | a wish on record when a command lacks what you reached for |
+| G4 | `bashy todo add "WISH: FLAG OR COMMAND" --no-sprint --note "WHAT I EXPECTED"` | a wish on record when a command lacks what you reached for |
 
 ### L. Leaving
 
@@ -229,11 +229,22 @@ Use them this way when you write to a person or to another agent.
 - **Additive only.** A sentence keeps its number and its meaning. A new
   sentence gets a new number. A sentence that stops being right is marked
   withdrawn; its number is not reused.
-- **Every sentence runs.** The bashy release gate is to execute each one; a
-  sentence that fails blocks the release. This is planned, not yet in place.
+- **Every sentence runs.** bashy's test suite reads a pinned copy of this list
+  (`cmd/bashy/dhnt_sentences_test.go`) and fails when a sentence is refused.
+  Most sentences are executed in a throwaway home. Eleven are checked for
+  form only, meaning the command accepts every word and flag but is not
+  executed, because a real run needs a network, another agent or a person:
+  A6, F8, W3, W4, T4, T6, T7, T9, P2, P5, B2.
 - **Chosen by test.** A sentence stays when agents from different vendors,
   given only this page and a task, write it correctly the first time. The
   first such test is planned; version 0.1 is the starting list, not the result.
 - **Not a grammar.** Bash# is the formal structure between agents. This list
   fixes sentences, not a grammar for prose; that remains deferred
   ([dhnt.md](dhnt.md#vocabulary-and-executable-syntax)).
+
+## Changes
+
+- **0.2** — found by running the list: W1 and G4 gained `--no-sprint` (without
+  it the task joins the newest sprint, or fails where there is none); G1 names
+  the real fields; D2 withdrawn.
+- **0.1** — the first list.
