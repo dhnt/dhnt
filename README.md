@@ -35,7 +35,7 @@ grouped by situation, each with what comes back.
 | Something is broken | `bashy self heal check --json` |
 | I am done | `bashy kb retro` |
 
-Status of the list (version 0.9, still a draft):
+Status of the list (version 0.10, still a draft):
 
 - **It runs.** bashy's test suite reads a pinned copy and fails when a
   sentence is refused: 45 of the 62 sentences are executed, 17 are checked
