@@ -35,13 +35,13 @@ Bands are bashy's own registry estimate of capability, 1 (weakest) to 5.
 | codex gpt-6.2-sol | L4 | 16 | 0 | 30 s | 11 s |
 | muse-spark-1.3 | L4 | 16 | 0 | 59 s | 19 s |
 | genie glm-5.3 | L4 | 11, then stopped | 0 | 367 s | 202 s |
-| codex gpt6-luna | L3 | 16 | 0 | 32 s | 10 s |
+| codex gpt6-luna | L3 | 15 | 0 | 32 s | 10 s |
 | muse-spark-1.2 | L3 | 16 | 0 | 270 s | 71 s |
 | opencode glm-5.3-flash | L3 | 16 | 0 | 413 s | 193 s |
 | opencode big-pickle | L1 | 16 | 0 | 362 s | 187 s |
 
-- Six of seven agents solved all 16 situations that have an answer, including
-  the five multi-step ones (use an id a previous command printed; add, look
+- Five of seven agents solved all 16 situations that have an answer, and a
+  sixth solved 15, including the five multi-step ones (use an id a previous command printed; add, look
   up and remove a command; claim, list, release).
 - No agent of any band ran a wrong sentence or got an error from a listed
   sentence. Every failed command in the run was outside the list (below).
@@ -50,7 +50,11 @@ Bands are bashy's own registry estimate of capability, 1 (weakest) to 5.
   the harness had nothing to run and stopped. That is a failure of the reply,
   not of a sentence; the 11 single-command situations count as solved and the
   five multi-step ones as not finished.
-- "Solved" counts the commands that ran. Three agents left a solved situation
+- **codex gpt6-luna's one miss** was situation 7 (add a command, look it up,
+  remove it). It ran all three right commands, then, after the removal
+  printed a warning, read the help and added the command again, so the
+  situation ended with the command still installed.
+- "Solved" counts the commands that ran. Two agents left a solved situation
   without writing DONE; that is counted as solved.
 
 ### The two situations judged to have no sentence
@@ -70,8 +74,9 @@ command, and stop where it did not.
   18): refused with the valid next step named.
 - `bashy commands retire readiness-probe` (glm-5.3-flash, situation 7): run
   after `bashy commands rm` succeeded but also printed "warning: command is
-  not retired; retire it before removal". The warning sent two weaker agents
-  into extra steps on a task that was already complete. Filed as a bashy
+  not retired; retire it before removal". The warning sent two band L3 agents
+  into extra steps on a task that was already complete, and one of them undid
+  its own work. Filed as a bashy
   defect.
 - muse-spark-1.2 ran several answers together on one line in two rounds, so
   the harness ran malformed commands (`bashy sprint --help6: ...`). A
@@ -102,7 +107,7 @@ command's help before answering that it cannot be done. No sentence changed.
 ## What this test does not show
 
 - The list was in front of the agent (open book), and each agent ran once.
-- 20 of the 54 sentences were exercised. The twelve that need a network,
+- 23 of the 54 sentences were exercised. The twelve that need a network,
   another agent or a person were excluded by design.
 - No band L2 or L5 model was run, and no Anthropic or Google model: the
   available L2 models are metered, the Google worker was signed out, and

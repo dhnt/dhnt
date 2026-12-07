@@ -44,8 +44,9 @@ Status of the list (version 0.5, still a draft):
 - **Agents of three vendors can use it.** In a practical test, seven agents
   (OpenAI, Meta and Zhipu models and a free one, in three capability bands)
   wrote commands that were run in a sandbox, on 18 situations written by
-  another model. Six solved all 16 that have an answer, the weakest included,
-  and none ran a wrong sentence; one stopped early on a broken reply.
+  another model. Five solved all 16 that have an answer, the weakest included,
+  one solved 15, and none ran a wrong sentence; one stopped early on a
+  broken reply.
   [Record](docs/sentences-practical-test-2026-12-07/README.md). An earlier
   written test is [here](docs/sentences-cold-test-2026-12-07.md).
 - **Not shown yet:** a test without the list in front of the agent, agents

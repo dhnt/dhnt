@@ -253,9 +253,9 @@ Use them this way when you write to a person or to another agent.
   every time, and two of the three left a slot unfilled in W1 and G4. It did
   not execute anything. The second test, the same day, ran the commands: seven
   agents of three vendors and three capability bands, on 18 situations
-  written by another model, each in its own sandbox. Six solved all 16
-  situations that have an answer and none ran a wrong sentence; one stopped
-  early on a broken reply. Both tests were open-book, and a band 2 model, an
+  written by another model, each in its own sandbox. Five solved all 16
+  situations that have an answer, one solved 15, and none ran a wrong
+  sentence; one stopped early on a broken reply. Both tests were open-book, and a band 2 model, an
   Anthropic model and a Google model are still to be tried.
 - **Not a grammar.** Bash# is the formal structure between agents. This list
   fixes sentences, not a grammar for prose; that remains deferred
