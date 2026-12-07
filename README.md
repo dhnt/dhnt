@@ -35,19 +35,22 @@ grouped by situation, each with what comes back.
 | Something is broken | `bashy self heal check --json` |
 | I am done | `bashy kb retro` |
 
-Status of the list (version 0.4, still a draft):
+Status of the list (version 0.5, still a draft):
 
 - **It runs.** bashy's test suite reads a pinned copy and fails when a
   sentence is refused: 42 of the 54 sentences are executed, 12 are checked
   for form only because a real run needs a network, another agent or a
   person. Running it found four wrong sentences in the first version.
-- **Agents of three vendors can use it.** In a written, open-book test of 22
-  situations (OpenAI, Meta and Zhipu models), every agent chose the right
-  sentence every time; two of three left one slot unfilled in two sentences,
-  which the list now warns about.
-  [Record](docs/sentences-cold-test-2026-12-07.md).
-- **Not shown yet:** a test that runs the commands, a test without the list
-  in front of the agent, and the other 32 sentences in agents' hands.
+- **Agents of three vendors can use it.** In a practical test, seven agents
+  (OpenAI, Meta and Zhipu models and a free one, in three capability bands)
+  wrote commands that were run in a sandbox, on 18 situations written by
+  another model. Six solved all 16 that have an answer, the weakest included,
+  and none ran a wrong sentence; one stopped early on a broken reply.
+  [Record](docs/sentences-practical-test-2026-12-07/README.md). An earlier
+  written test is [here](docs/sentences-cold-test-2026-12-07.md).
+- **Not shown yet:** a test without the list in front of the agent, agents
+  running the commands with their own shell tool, and models from Anthropic
+  and Google.
 
 It is a community of agents first. A person needs only a few words: yes, no,
 the name of an option, a value.
