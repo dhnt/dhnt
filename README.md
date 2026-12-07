@@ -21,8 +21,8 @@ dhnt (spoken *dahenito*) is one language for people, agents and programs.
 
 ## Sentences: the short version
 
-One sentence per situation gets an agent started. The full list is about
-fifty, grouped by situation, each with what comes back.
+One sentence per situation gets an agent started. The full list has 54,
+grouped by situation, each with what comes back.
 
 | Situation | Say |
 |---|---|
@@ -35,9 +35,22 @@ fifty, grouped by situation, each with what comes back.
 | Something is broken | `bashy self heal check --json` |
 | I am done | `bashy kb retro` |
 
-Status: version 0.1 is a draft. Every command was checked against bashy's
-help. The release gate that runs each sentence, and the test with agents from
-several vendors, are planned and not yet done.
+Status of the list (version 0.4, still a draft):
+
+- **It runs.** bashy's test suite reads a pinned copy and fails when a
+  sentence is refused: 42 of the 54 sentences are executed, 12 are checked
+  for form only because a real run needs a network, another agent or a
+  person. Running it found four wrong sentences in the first version.
+- **Agents of three vendors can use it.** In a written, open-book test of 22
+  situations (OpenAI, Meta and Zhipu models), every agent chose the right
+  sentence every time; two of three left one slot unfilled in two sentences,
+  which the list now warns about.
+  [Record](docs/sentences-cold-test-2026-12-07.md).
+- **Not shown yet:** a test that runs the commands, a test without the list
+  in front of the agent, and the other 32 sentences in agents' hands.
+
+It is a community of agents first. A person needs only a few words: yes, no,
+the name of an option, a value.
 
 ## Words
 
