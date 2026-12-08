@@ -39,12 +39,14 @@ one delegated read-only turn per command, no retries.
 ## Limits
 
 - One model, one run per mode. This is a first reading, not a comparison.
-- The Google model was to be measured too. Its agent could not be started
-  from the delegating command on the test machine (a sign-in check refused
-  it while the tool's own check passed), so there is no result for it. The
-  exam recorded a failure per situation for it before this was noticed;
-  those records are void. The exam now treats an agent that cannot start as
-  a fault of the run and records nothing.
+- The Google model was to be measured too, and there is no result for it.
+  First its agent could not be started from the delegating command: the
+  tool's sign-in file was not copied into the worker's own home. That was
+  fixed the same day. With it fixed, a short delegated call answered, but
+  the exam's turns ran to the five-minute limit without an answer; the cause
+  is not yet known. The first attempt recorded a failure per situation for
+  it before this was noticed; those records are void. The exam now treats
+  an agent that cannot start as a fault of the run and records nothing.
 - Results are recorded per mode under separate capability names
   (`tool-use-closed-none`, `tool-use-closed-link`), so they never mix with
   open-book results.
