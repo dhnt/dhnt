@@ -1,8 +1,8 @@
 # Engineering Superintelligent Agent Societies
 
-[dhnt/dhnt](https://github.com/dhnt/dhnt) is the home for documentation
-and research on how agents and people use dhnt-lang to work together.
-This index connects the language rules, experimental methods and papers.
+For this research, [dhnt/dhnt](https://github.com/dhnt/dhnt) hosts only
+**public documentation, public drafts and published papers**. This index
+connects the language rules, experimental methods and papers.
 “Superintelligent” describes a research ambition. Each study must establish
 what its participants actually achieved.
 
@@ -36,9 +36,15 @@ exchange changes the outcome or exceeds the sender's authority.
 
 ## Research records
 
-Keep study descriptions, methods and evidence summaries in
-[docs/research/](./). Link each study to its versioned language references,
-evaluation code and any released paper or reproduction package. Distinguish
+Put approved study descriptions, methods and evidence summaries in
+[docs/research/](./). Label public drafts with their version and date.
+For published papers, include the citation and permanent link.
+
+Keep experiment code, datasets and reproduction packages for these studies
+in their own repositories or archives. Link to released versions here.
+Internal plans, working manuscripts and review notes stay private.
+
+Distinguish
 proposals, simulated trials and observed behavior. A research proposal
 does not change the language specification or the official sentence list.
 
