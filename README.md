@@ -41,6 +41,8 @@ dhnt (spoken *dahenito*) is one language for people, agents and programs.
 | **Grammar** | [Bash#](https://github.com/bashsharp/bashsharp#grammar) | the executable syntax; [bashy](https://github.com/qiangli/bashy) is the runtime |
 | **Reference code** | this Go module, [`docs/packages.md`](docs/packages.md) | the encoder, the skill catalog and the Skill-CNL, as a machine check of the spec |
 
+[Agent society research](docs/research/README.md) connects the language specification, sentence tests, evaluation tools and papers.
+
 ## Sentences: the short version
 
 One sentence per situation gets an agent started. The full list has 62,
